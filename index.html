@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Friend Forever?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 320px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .chibi-img {
+      width: 140px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 10px 0 5px;
+      color: #ff4f8b;
+    }
+
+    p {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 18px;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .yes {
+      background: #ff4f8b;
+      color: white;
+    }
+
+    .no {
+      background: #eee;
+      position: relative;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #ff4f8b;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img src="chibi.png" alt="chibi" class="chibi-img">
+
+    <h1>Will you be my friend forever? 🥺</h1>
+    <p>I might be a little awkward to ask… but I really mean it 💗</p>
+
+    <button class="yes" onclick="sayYes()">Yes 😭💖</button>
+    <button class="no" id="noBtn" onmouseover="runAway()">No 😔</button>
+
+    <div class="message" id="msg"></div>
+  </div>
+
+  <script>
+    function sayYes() {
+      const msg = document.getElementById("msg");
+      msg.style.display = "block";
+      msg.innerHTML = "YAYYY!! 🥹💞 Best friends forever!!";
+    }
+
+    function runAway() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
